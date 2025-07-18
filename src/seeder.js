@@ -17,10 +17,14 @@ const connectDB = async () => {
 const seedSites = async () => {
   await connectDB();
 
-  const sites = [
-    { name: "Example", url: "https://example.com", isUp: true },
-    { name: "NonExistent", url: "https://nonexistent1234.com", isUp: true },
-  ];
+ const sites = [
+  { name: "Example", url: "https://example.com", isUp: true },
+  { name: "NonExistent", url: "https://nonexistent1234.com", isUp: true },
+  { name: "Google", url: "https://google.com", isUp: true },
+  { name: "YouTube", url: "https://youtube.com", isUp: true },
+  { name: "Github", url: "https://github.com", isUp: true },
+  { name: "InvalidURL", url: "http://thissitedoesnotexist.abc", isUp: true },
+];
 
   await Website.deleteMany({});
   await Website.insertMany(sites);
@@ -30,4 +34,3 @@ const seedSites = async () => {
 };
 
 seedSites();
-    
