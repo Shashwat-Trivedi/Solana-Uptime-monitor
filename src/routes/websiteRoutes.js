@@ -1,12 +1,10 @@
-// src/routes/websiteRoutes.js
-const express = require("express");
+import express from "express";
+import { getWebsites, addWebsite, deleteWebsite } from "../controllers/websiteController.js";
+
 const router = express.Router();
-const {
-  addWebsite,
-  getWebsites,
-} = require("../controllers/websiteController");
 
-router.post("/add", addWebsite);
-router.get("/all", getWebsites);
+router.get("/", getWebsites);
+router.post("/", addWebsite);
+router.delete("/:id", deleteWebsite);
 
-module.exports = router;
+export default router;

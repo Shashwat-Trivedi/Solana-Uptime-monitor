@@ -1,24 +1,33 @@
-// src/controllers/websiteController.js
-const Website = require("../models/Website");
+import Website from "../models/Website.js";
 
-const addWebsite = async (req, res) => {
-  try {
-    const { name, url, ownerWallet } = req.body;
-    const website = new Website({ name, url, ownerWallet });
-    await website.save();
-    res.status(201).json(website);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
-const getWebsites = async (req, res) => {
+export const getWebsites = async (req, res) => {
   try {
     const websites = await Website.find();
     res.json(websites);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to fetch websites" });
   }
 };
 
-module.exports = { addWebsite, getWebsites };
+export const addWebsite = async (req, res) => {
+  const { name, url } = req.body;
+  if (!name || !url) return res.status(400).json({ message: "Missing fields" });
+
+  try {
+    const newSite = new Website({ name, url });
+    const saved = await newSite.save();
+    res.status(201).json(saved);
+  } catch (err) {
+    res.status(500).json({ message: "Failed to add website" });
+  }
+};
+
+export const deleteWebsite = async (req, res) => {
+  try {
+    const deleted = await Website.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ message: "Not found" });
+    res.json({ message: "Deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Delete failed" });
+  }
+};

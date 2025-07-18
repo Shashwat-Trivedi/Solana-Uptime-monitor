@@ -1,5 +1,4 @@
-// src/models/Website.js
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const websiteSchema = new mongoose.Schema({
   name: {
@@ -10,16 +9,16 @@ const websiteSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  ownerWallet: {
-    type: String,
-    required: true,
+  isUp: {
+    type: Boolean,
+    default: true,
   },
-  statusHistory: [
-    {
-      timestamp: Date,
-      isOnline: Boolean,
-    },
-  ],
+  lastChecked: {
+    type: Date,
+    default: Date.now,
+  },
 });
 
-module.exports = mongoose.model("Website", websiteSchema);
+const Website = mongoose.model("Website", websiteSchema);
+
+export default Website;
